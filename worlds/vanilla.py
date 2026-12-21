@@ -61,8 +61,8 @@ class VanillaWorld(AbstractWorld):
 
             pygame.draw.rect(screen, WORLD_COLOR, pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT), 5)
 
-            info = self.agent.pos.to_tensor()
-            out = brain(info)
+            state = self.agent.pos.to_tensor()
+            out = brain(state)
             action = torch.argmax(out, dim=-1)
 
             self.step(action)
